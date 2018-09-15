@@ -41,7 +41,8 @@ Welcome to the Java-Android-Learn wiki! 大家好，我是夏胜明。Java-Andro
 [顺序表栈结构自实现](https://github.com/Xiasm/Java-Android-Learn/blob/master/collection/src/main/java/com/xsm/androidexperience/collection/ArrayStack.java)
 <br/>
 
-
+[单链表队列结构自实现](https://github.com/Xiasm/Java-Android-Learn/blob/master/collection/src/main/java/com/xsm/androidexperience/collection/LinkedQueue.java)
+<br/>
 
 #### 我的博客
 [我的掘金专栏](https://juejin.im/user/583d8f7467f356006bbaa7e4)
