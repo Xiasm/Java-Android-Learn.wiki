@@ -1,14 +1,48 @@
 Welcome to the Java-Android-Learn wiki! Java-Android-Learn库记录着我做Android开发以来遇到的问题总结、重大 Bug fix 以及学习心得等等。<br/>
 
+#### 常用数据结构
+[线性表总结](https://github.com/Xiasm/Java-Android-Learn/wiki/%E7%BA%BF%E6%80%A7%E8%A1%A8%E6%80%BB%E7%BB%93)
+<br/>
+
+#### Android技术点总结
+[Android路由自实现](https://github.com/Xiasm/EasyRouter)
+<br/>
+[Android路由知识点总结(apt、javapoet等)](https://juejin.im/post/5b5eb9dbf265da0f486127a5)
+<br/>
+[tinker热修复原理分析](https://juejin.im/post/5b640deef265da0f86544bb1)
+<br/>
+[FileProvider使用及相关第三方冲突的完美解决](https://www.jianshu.com/p/88a3f8608d6f)
+<br/>
+[Android仿微博实现添加话题的输入框](https://www.jianshu.com/p/fb23b01faa49)
+<br/>
+[Flutter和原生应用性能对比](https://juejin.im/post/5b85e9f86fb9a01a175dc986)
+<br/>
+
+#### 常用架构总结
+[AOP实现Android集中式登录架构](https://github.com/Xiasm/LoginArchitecture)
+<br/>
+
 #### Bug专栏
 [手机休眠引发的重大Bug（CPU休眠造成handler延迟消息发送时间不对）](https://github.com/Xiasm/Java-Android-Learn/wiki/%E6%89%8B%E6%9C%BA%E4%BC%91%E7%9C%A0%E5%BC%95%E5%8F%91%E7%9A%84%E9%87%8D%E5%A4%A7Bug%EF%BC%88CPU%E4%BC%91%E7%9C%A0%E9%80%A0%E6%88%90handler%E5%BB%B6%E8%BF%9F%E6%B6%88%E6%81%AF%E5%8F%91%E9%80%81%E6%97%B6%E9%97%B4%E4%B8%8D%E5%AF%B9%EF%BC%89)
+<br/>
 
-#### 知识总结
-[线性表总结](https://github.com/Xiasm/Java-Android-Learn/wiki/%E7%BA%BF%E6%80%A7%E8%A1%A8%E6%80%BB%E7%BB%93)
+#### 常用数据结构code实现
+[顺序表代表ArrayList自实现](https://github.com/Xiasm/Java-Android-Learn/blob/master/collection/src/main/java/com/xsm/androidexperience/collection/ArrayList.java)
+<br/>
+
+[双向链表代表LinkedList自实现](https://github.com/Xiasm/Java-Android-Learn/blob/master/collection/src/main/java/com/xsm/androidexperience/collection/LinkedList.java)
+<br/>
+
+[顺序表栈结构自实现](https://github.com/Xiasm/Java-Android-Learn/blob/master/collection/src/main/java/com/xsm/androidexperience/collection/ArrayStack.java)
+<br/>
+
 
 
 #### 我的博客
-[我的博客地址](https://juejin.im/user/583d8f7467f356006bbaa7e4)
+[我的掘金专栏](https://juejin.im/user/583d8f7467f356006bbaa7e4)
+<br/>
+[我的简书博客](https://www.jianshu.com/u/0118cb80b772)
+
 #### 我的联系方式
 email_1：xiasem@163.com<br/>
 email_2:devxiasm@gmail.com<br/>
