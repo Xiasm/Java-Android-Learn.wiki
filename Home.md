@@ -1,4 +1,4 @@
-Welcome to the Java-Android-Learn wiki! Java-Android-Learn库记录着我做Android开发以来遇到的问题总结、重大 Bug fix 以及学习心得等等。<br/>
+Welcome to the Java-Android-Learn wiki! 大家好，我是夏胜明。Java-Android-Learn 库记录着我从大学code到毕业做开发以来遇到的知识总结、学习心得和重大Bug fix等等，以前这些东西全是记录在印象笔记，后来在开发的过程中学习了不少优秀的开源作品，也沉淀了不少知识，渐渐萌生了分享的想法，于是就诞生了这个库。<br/>
 
 #### 常用数据结构
 [线性表总结](https://github.com/Xiasm/Java-Android-Learn/wiki/%E7%BA%BF%E6%80%A7%E8%A1%A8%E6%80%BB%E7%BB%93)
@@ -7,14 +7,19 @@ Welcome to the Java-Android-Learn wiki! Java-Android-Learn库记录着我做Andr
 #### Android技术点总结
 [Android路由自实现](https://github.com/Xiasm/EasyRouter)
 <br/>
+
 [Android路由知识点总结(apt、javapoet等)](https://juejin.im/post/5b5eb9dbf265da0f486127a5)
 <br/>
+
 [tinker热修复原理分析](https://juejin.im/post/5b640deef265da0f86544bb1)
 <br/>
+
 [FileProvider使用及相关第三方冲突的完美解决](https://www.jianshu.com/p/88a3f8608d6f)
 <br/>
+
 [Android仿微博实现添加话题的输入框](https://www.jianshu.com/p/fb23b01faa49)
 <br/>
+
 [Flutter和原生应用性能对比](https://juejin.im/post/5b85e9f86fb9a01a175dc986)
 <br/>
 
