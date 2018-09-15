@@ -51,5 +51,5 @@ Welcome to the Java-Android-Learn wiki! 大家好，我是夏胜明。Java-Andro
 
 #### 我的联系方式
 email_1：xiasem@163.com<br/>
-email_2:devxiasm@gmail.com<br/>
+email_2: devxiasm@gmail.com<br/>
 微信号：xsm0824mn003
