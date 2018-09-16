@@ -111,7 +111,7 @@ table是Node<K,V>类型的，我们接着看Node类
         }
     }
 ```
-Node类是一个链表，它有个属性next指向一个Node，并且Node里面存储着当前Value的Key和hash值，所以可以看出来，整个HashMap的存储结构就是一个顺序表和链表的组合，好多人称之为拉链。用一个图来表示：
+Node类是一个链表，它有个属性next指向一个Node，并且Node里面存储着当前Value的Key和hash值，所以可以看出来，整个HashMap的存储结构就是一个顺序表和链表的组合，好多人称之为拉链。用一个图来表示：<br/>
 <img src="http://pcayc3ynm.bkt.clouddn.com/map%E7%BB%93%E6%9E%84%E4%B9%8B%E6%8B%89%E9%93%BE.png" /> <br/>
 
 由图我们可以看出，HashMap在处理hash值冲突的解决办法是，如果两个key计算得到的哈希值相同，那么就在数组当前索引加入一个链表，依次存储hash值相同的key-value。<br/>
