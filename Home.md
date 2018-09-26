@@ -23,6 +23,9 @@ Welcome to the Java-Android-Learn wiki! 大家好，我是夏胜明。Java-Andro
 [Flutter和原生应用性能对比](https://juejin.im/post/5b85e9f86fb9a01a175dc986)
 <br/>
 
+[kotlin特性之object、apply总结](https://github.com/Xiasm/Java-Android-Learn/wiki/kotlin%E7%89%B9%E6%80%A7%E4%B9%8Bobject%E3%80%81apply%E7%94%A8%E6%B3%95%E6%80%BB%E7%BB%93)
+<br/>
+
 #### 常用架构总结
 [AOP实现Android集中式登录架构](https://github.com/Xiasm/LoginArchitecture)
 <br/>
