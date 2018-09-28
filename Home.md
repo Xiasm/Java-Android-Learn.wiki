@@ -26,6 +26,9 @@ Welcome to the Java-Android-Learn wiki! 大家好，我是夏胜明。Java-Andro
 [kotlin特性之object、apply总结](https://github.com/Xiasm/Java-Android-Learn/wiki/kotlin%E7%89%B9%E6%80%A7%E4%B9%8Bobject%E3%80%81apply%E7%94%A8%E6%B3%95%E6%80%BB%E7%BB%93)
 <br/>
 
+[MMKV实践与测试](https://github.com/Xiasm/Java-Android-Learn/wiki/MMKV%E5%AE%9E%E8%B7%B5%E4%B8%8E%E6%B5%8B%E8%AF%95)
+<br/>
+
 #### 源码解析
 [Android消息机制详解，只此一篇，以后不会忘了](https://github.com/Xiasm/Java-Android-Learn/wiki/Handler%E6%B6%88%E6%81%AF%E6%9C%BA%E5%88%B6%E8%AF%A6%E8%A7%A3%EF%BC%8C%E5%8F%AA%E6%AD%A4%E4%B8%80%E7%AF%87%EF%BC%8C%E4%BB%A5%E5%90%8E%E4%B8%8D%E4%BC%9A%E5%BF%98%E4%BA%86)
 
