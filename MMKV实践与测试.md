@@ -69,16 +69,18 @@ private void saveDataByMMKV() {
 ```
 这里我们用Android的 debug trance 方式去测试两种存储消耗的时间，下面看图：<br/>
 <div align="center"><br/>
-<img src="http://pcayc3ynm.bkt.clouddn.com/mmkv_prefences.png" width="700"/><br/>
+<img src="https://user-gold-cdn.xitu.io/2018/9/28/1661e8e39d8deaf2?w=1392&h=531&f=jpeg&s=163606" width="700"/><br/>
 share prefences方式
 <br/>
 <br/>
-<img src="http://pcayc3ynm.bkt.clouddn.com/mmkv_mmkv.png" width="700"/><br/>mmkv方式
+<img src="https://user-gold-cdn.xitu.io/2018/9/28/1661e8e39d945ca8?w=1377&h=496&f=jpeg&s=149867" width="700"/><br/>mmkv方式
 </div>
 <br/>
 上面两图分别为在子线程用shareprefences存储一千条数据和用MMKV存储一千条数据的耗时情况，可以看出，这两中方式在子线程的耗时时间分别为1717183(us)和99637(us)，整整相差两个数量级。所以说，在性能上MMKV是要比SharePerfences优越不少的。<br/>
 无论是单进程还是多进程，操作MMKV都要比操作SharePrefences和SQLite快上很多倍，这里附上官方性能对比：<br/>
+
 [Android 性能对比](https://github.com/Tencent/MMKV/wiki/android_benchmark_cn)
+
 ### MMKV有哪些限制
 要说MMKV的限制，就不得不了解它的存储方式。MMKV是通过 mmap 内存映射文件，提供一段可供随时写入的内存块，App 只管往里面写数据，由操作系统负责将内存回写到文件，不必担心 crash 导致数据丢失。下面是官方文档里的写入介绍：“MMKV在序列化的时候采用protobuf协议，标准 protobuf 不提供增量更新的能力，每次写入都必须全量写入。考虑到主要使用场景是频繁地进行写入更新，我们需要有增量更新的能力：将增量 kv 对象序列化后，直接 append 到内存末尾；这样同一个 key 会有新旧若干份数据，最新的数据在最后；那么只需在程序启动第一次打开 mmkv 时，不断用后读入的 value 替换之前的值，就可以保证数据是最新有效的。”，从这段话里我们知道了它的增量更新是通过直接将要更新的key-value插入内存末尾，而前面的并不会删除，除非达到了MMKV的内存限制才会进行重排，下面用一个简单的例子演示下更能明白：
 ```
@@ -91,7 +93,7 @@ mmkv.encode("lastActive", 200);
 <key>lastActive</key><value>200</value>
 <key>lastActive</key><value>300</value>
 <key>lastActive</key><value>400</value>
-...
+    //...
 <key>lastActive</key><value>1000</value>
 <key>lastActive</key><value>2000</value>
 ```
