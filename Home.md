@@ -31,6 +31,10 @@ Welcome to the Java-Android-Learn wiki! 大家好，我是夏胜明。Java-Andro
 
 #### 源码解析
 [Android消息机制详解，只此一篇，以后不会忘了](https://github.com/Xiasm/Java-Android-Learn/wiki/Handler%E6%B6%88%E6%81%AF%E6%9C%BA%E5%88%B6%E8%AF%A6%E8%A7%A3%EF%BC%8C%E5%8F%AA%E6%AD%A4%E4%B8%80%E7%AF%87%EF%BC%8C%E4%BB%A5%E5%90%8E%E4%B8%8D%E4%BC%9A%E5%BF%98%E4%BA%86)
+<br/>
+
+[LiveData是如何工作的](https://github.com/Xiasm/Java-Android-Learn/wiki/LiveData%E6%98%AF%E5%A6%82%E4%BD%95%E5%B7%A5%E4%BD%9C%E7%9A%84)
+<br/>
 
 #### 常用架构总结
 [AOP实现Android集中式登录架构](https://github.com/Xiasm/LoginArchitecture)
