@@ -172,5 +172,70 @@ private void startBootstrapServices() {
 这个方法就是初始化一些系统相关服务，代码稍微有点长，可以看出这个方法初始化了一系列 ManagerService，标注1处初始化了我们的 mActivityManagerService，其余的还有mPowerManagerService、mDisplayManagerService、mPackageManagerService等等。我们看SystemServiceManager的startService()方法：
 ###### frameworks/base/services/core/java/com/android/server/SystemServiceManager.java
 ```
+public <T extends SystemService> T startService(Class<T> serviceClass) {
+    try {
+        final String name = serviceClass.getName();
+        Slog.i(TAG, "Starting " + name);
+        Trace.traceBegin(Trace.TRACE_TAG_SYSTEM_SERVER, "StartService " + name);
 
+        // Create the service.
+        if (!SystemService.class.isAssignableFrom(serviceClass)) {
+            throw new RuntimeException("Failed to create " + name
+                    + ": service must extend " + SystemService.class.getName());
+        }
+        final T service;
+        try {
+            //标注1
+            Constructor<T> constructor = serviceClass.getConstructor(Context.class);
+            service = constructor.newInstance(mContext);
+        } catch (InstantiationException ex) {
+            throw new RuntimeException("Failed to create service " + name
+                    + ": service could not be instantiated", ex);
+        } catch (IllegalAccessException ex) {
+            throw new RuntimeException("Failed to create service " + name
+                    + ": service must have a public constructor with a Context argument", ex);
+        } catch (NoSuchMethodException ex) {
+            throw new RuntimeException("Failed to create service " + name
+                    + ": service must have a public constructor with a Context argument", ex);
+        } catch (InvocationTargetException ex) {
+            throw new RuntimeException("Failed to create service " + name
+                    + ": service constructor threw an exception", ex);
+        }
+
+        // Register it.
+        mServices.add(service);
+
+        // Start it.
+        try {
+            service.onStart();
+        } catch (RuntimeException ex) {
+            throw new RuntimeException("Failed to start service " + name
+                    + ": onStart threw an exception", ex);
+        }
+        return service;
+    } finally {
+        Trace.traceEnd(Trace.TRACE_TAG_SYSTEM_SERVER);
+    }
+}
 ```
+看标注1处，通过反射创建我们传入的ActivityManagerService.Lifecycle.class的实例并将其加入mServices中，然后调用其onStart()方法，LifeCycle源码如下：
+```
+public static final class Lifecycle extends SystemService {
+    private final ActivityManagerService mService;
+
+    public Lifecycle(Context context) {
+        super(context);
+        mService = new ActivityManagerService(context);
+    }
+
+    @Override
+    public void onStart() {
+        mService.start();
+    }
+
+    public ActivityManagerService getService() {
+        return mService;
+    }
+}
+```
+可见，在Lifecycle构造方法里面真正实现了AMS即ActivityManagerService的创建，然后调用ActivityManagerService的onStart方法，开始AMS服务。最后调用其getService()方法，将其赋给SystemServer的mActivityManagerService。
