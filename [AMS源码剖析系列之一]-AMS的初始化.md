@@ -238,4 +238,126 @@ public static final class Lifecycle extends SystemService {
     }
 }
 ```
-可见，在Lifecycle构造方法里面真正实现了AMS即ActivityManagerService的创建，然后调用ActivityManagerService的onStart方法，开始AMS服务。最后调用其getService()方法，将其赋给SystemServer的mActivityManagerService。
+可见，在Lifecycle构造方法里面真正实现了AMS即ActivityManagerService的创建，然后调用ActivityManagerService的onStart方法，开始AMS服务。最后调用其getService()方法，将其赋给SystemServer的mActivityManagerService。<br/>
+我们接着来看ActivityManagerService的构造方法：
+```
+public ActivityManagerService(Context systemContext) {
+    mContext = systemContext;
+    mFactoryTest = FactoryTest.getMode();
+    mSystemThread = ActivityThread.currentActivityThread();
+
+    Slog.i(TAG, "Memory class: " + ActivityManager.staticGetMemoryClass());
+
+    mHandlerThread = new ServiceThread(TAG,
+            Process.THREAD_PRIORITY_FOREGROUND, false /*allowIo*/);
+    mHandlerThread.start();
+    mHandler = new MainHandler(mHandlerThread.getLooper());
+
+    mUiHandler = new UiHandler();
+
+    /* static; one-time init here */
+    if (sKillHandler == null) {
+        sKillThread = new ServiceThread(TAG + ":kill",
+                Process.THREAD_PRIORITY_BACKGROUND, true /* allowIo */);
+        sKillThread.start();
+        sKillHandler = new KillHandler(sKillThread.getLooper());
+    }
+
+    mFgBroadcastQueue = new BroadcastQueue(this, mHandler,
+            "foreground", BROADCAST_FG_TIMEOUT, false);
+    mBgBroadcastQueue = new BroadcastQueue(this, mHandler,
+            "background", BROADCAST_BG_TIMEOUT, true);
+    mBroadcastQueues[0] = mFgBroadcastQueue;
+    mBroadcastQueues[1] = mBgBroadcastQueue;
+
+    mServices = new ActiveServices(this);
+    mProviderMap = new ProviderMap(this);
+    mAppErrors = new AppErrors(mContext, this);
+
+    // TODO: Move creation of battery stats service outside of activity manager service.
+    File dataDir = Environment.getDataDirectory();
+    File systemDir = new File(dataDir, "system");
+    systemDir.mkdirs();
+    mBatteryStatsService = new BatteryStatsService(systemDir, mHandler);
+    mBatteryStatsService.getActiveStatistics().readLocked();
+    mBatteryStatsService.scheduleWriteToDisk();
+    mOnBattery = DEBUG_POWER ? true
+            : mBatteryStatsService.getActiveStatistics().getIsOnBattery();
+    mBatteryStatsService.getActiveStatistics().setCallback(this);
+
+    mProcessStats = new ProcessStatsService(this, new File(systemDir, "procstats"));
+
+    mAppOpsService = new AppOpsService(new File(systemDir, "appops.xml"), mHandler);
+    mAppOpsService.startWatchingMode(AppOpsManager.OP_RUN_IN_BACKGROUND, null,
+            new IAppOpsCallback.Stub() {
+                @Override public void opChanged(int op, int uid, String packageName) {
+                    if (op == AppOpsManager.OP_RUN_IN_BACKGROUND && packageName != null) {
+                        if (mAppOpsService.checkOperation(op, uid, packageName)
+                                != AppOpsManager.MODE_ALLOWED) {
+                            runInBackgroundDisabled(uid);
+                        }
+                    }
+                }
+            });
+
+    mGrantFile = new AtomicFile(new File(systemDir, "urigrants.xml"));
+
+    mUserController = new UserController(this);
+
+    GL_ES_VERSION = SystemProperties.getInt("ro.opengles.version",
+        ConfigurationInfo.GL_ES_VERSION_UNDEFINED);
+
+    if (SystemProperties.getInt("sys.use_fifo_ui", 0) != 0) {
+        mUseFifoUiScheduling = true;
+    }
+
+    mTrackingAssociations = "1".equals(SystemProperties.get("debug.track-associations"));
+
+    mConfiguration.setToDefaults();
+    mConfiguration.setLocales(LocaleList.getDefault());
+
+    mConfigurationSeq = mConfiguration.seq = 1;
+    mProcessCpuTracker.init();
+
+    mCompatModePackages = new CompatModePackages(this, systemDir, mHandler);
+    mIntentFirewall = new IntentFirewall(new IntentFirewallInterface(), mHandler);
+    
+    mStackSupervisor = new ActivityStackSupervisor(this);
+    mActivityStarter = new ActivityStarter(this, mStackSupervisor);
+    mRecentTasks = new RecentTasks(this, mStackSupervisor);
+
+    mProcessCpuThread = new Thread("CpuTracker") {
+        @Override
+        public void run() {
+            while (true) {
+                try {
+                    try {
+                        synchronized(this) {
+                            final long now = SystemClock.uptimeMillis();
+                            long nextCpuDelay = (mLastCpuTime.get()+MONITOR_CPU_MAX_TIME)-now;
+                            long nextWriteDelay = (mLastWriteTime+BATTERY_STATS_TIME)-now;
+                            //Slog.i(TAG, "Cpu delay=" + nextCpuDelay
+                            //        + ", write delay=" + nextWriteDelay);
+                            if (nextWriteDelay < nextCpuDelay) {
+                                nextCpuDelay = nextWriteDelay;
+                            }
+                            if (nextCpuDelay > 0) {
+                                mProcessCpuMutexFree.set(true);
+                                this.wait(nextCpuDelay);
+                            }
+                        }
+                    } catch (InterruptedException e) {
+                    }
+                    updateCpuStatsNow();
+                } catch (Exception e) {
+                    Slog.e(TAG, "Unexpected exception collecting process stats", e);
+                }
+            }
+        }
+    };
+
+    Watchdog.getInstance().addMonitor(this);
+    Watchdog.getInstance().addThread(mHandler);
+}
+```
+ActivityManagerService的构造方法里初始化了一系列相关的东西，如ActiveServices、ActivityStackSupervisor等。这些都是和四大组件交互中很重要的东西，这里我们先不讲，等讲到和四大组件交互的时候再详细说。
