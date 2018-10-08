@@ -1,0 +1,176 @@
+### 前言
+关于AMS，我一直以来都是想写篇博客来阐述清楚的，奈何自己水平有限，对于一些问题也不是很理解，所以一直以来对这一块都是半知半解的状态。弄懂AMS和能把AMS详细讲解出来完全是两码事。好在最近也确实比较闲，所以就对AMS这一块源码进行了反反复复的阅读，最终形成了自己的思维，决定以文字的方式分享出来。<br/>
+
+对我们来说，AMS最突出的作用就是四大组件和其进行的IPC交互，这个交互是通过Binder实现的，所以在阅读这一系列文章之前，你需要了解Binder的基础知识，如果不了解，可以参考艺术探索，我觉着这本书说的很清晰。
+
+### 正文
+AMS是系统服务类ActivityManagerService的简称，广义上的AMS其实是ActivityManagerService相关的一系列类，包括ActivityManagerNative等等。AMS创建于Android的SystemServer进程启动的时候，本篇文章我们不讲解AMS相关的一些功能，先来看看AMS是如何启动的。<br/>
+
+#### SystemServer介绍
+在Android开发中经常会用到各种各样的系统管理服务，如进行窗口相关的操作会用到窗口管理服务WindowManager，进行电源相关的操作会用到电源管理服务PowerManager，还有桌面小部件和通知管理等，这些管理类一般以Manager结尾，提供了系统层面的控制接口，通过调用它们而实现一些功能。这些Manager都是运行在我们的应用程序中，但是它们要对系统相关的东西进行操作，就会和SystemServer进行打交道，因为SystemService提供了这些系统相关的服务。
+下面一张图会让你更清晰：<br/>
+
+<img src="http://pcayc3ynm.bkt.clouddn.com/systemservice.png" /><br/>
+
+所以，我们基本上可以想象到，AMS就是在SystemService里面创建的，因为是SystemService对它进行的管理，那么必然有创建。
+#### AMS启动入口
+SystemService进程启动的入口是SystemService.java文件的main()方法，我们直接看源码：
+###### frameworks/base/services/java/com/android/server/SystemServer.java
+```
+/**
+ * The main entry point from zygote.
+ */
+public static void main(String[] args) {
+    new SystemServer().run();
+}
+```
+直接new了一个SystemServer实例，并调用其run()方法，我们接着看run():
+```
+private void run() {
+    try {
+        Trace.traceBegin(Trace.TRACE_TAG_SYSTEM_SERVER, "InitBeforeStartServices");
+        //...  代码很长，我把我们分析的要点代码展示出来
+
+
+        // Prepare the main looper thread (this thread).
+        android.os.Process.setThreadPriority(
+            android.os.Process.THREAD_PRIORITY_FOREGROUND);
+        android.os.Process.setCanSelfBackground(false);
+        Looper.prepareMainLooper();
+
+        // Initialize native services.
+        System.loadLibrary("android_servers");
+
+        // Check whether we failed to shut down last time we tried.
+        // This call may not return.
+        performPendingShutdown();
+
+        // Initialize the system context.
+        createSystemContext();
+
+        // Create the system service manager.
+        //标注1
+        mSystemServiceManager = new SystemServiceManager(mSystemContext);
+        LocalServices.addService(SystemServiceManager.class, mSystemServiceManager);
+    } finally {
+        Trace.traceEnd(Trace.TRACE_TAG_SYSTEM_SERVER);
+    }
+
+    // Start services.
+    try {
+        Trace.traceBegin(Trace.TRACE_TAG_SYSTEM_SERVER, "StartServices");
+        //标注2
+        startBootstrapServices();
+        startCoreServices();
+        startOtherServices();
+    } catch (Throwable ex) {
+        Slog.e("System", "******************************************");
+        Slog.e("System", "************ Failure starting system services", ex);
+        throw ex;
+    } finally {
+        Trace.traceEnd(Trace.TRACE_TAG_SYSTEM_SERVER);
+    }
+
+    // For debug builds, log event loop stalls to dropbox for analysis.
+    if (StrictMode.conditionallyEnableDebugLogging()) {
+        Slog.i(TAG, "Enabled StrictMode for system server main thread.");
+    }
+
+    // Loop forever.
+    Looper.loop();
+    throw new RuntimeException("Main thread loop unexpectedly exited");
+}
+```
+看标注1，new 了一个 SystemServiceManager 并赋值给 mSystemServiceManager，这个mSystemServiceManager就是系统服务的管理类，然后看标注2处，调用startBootstrapServices()方法，这个方法里创建了AMS，看代码：
+```
+private void startBootstrapServices() {
+    // Wait for installd to finish starting up so that it has a chance to
+    // create critical directories such as /data/user with the appropriate
+    // permissions.  We need this to complete before we initialize other services.
+    Installer installer = mSystemServiceManager.startService(Installer.class);
+
+    // Activity manager runs the show.
+    //标注1
+    mActivityManagerService = mSystemServiceManager.startService(
+            ActivityManagerService.Lifecycle.class).getService();
+    mActivityManagerService.setSystemServiceManager(mSystemServiceManager);
+    mActivityManagerService.setInstaller(installer);
+
+    // Power manager needs to be started early because other services need it.
+    // Native daemons may be watching for it to be registered so it must be ready
+    // to handle incoming binder calls immediately (including being able to verify
+    // the permissions for those calls).
+    mPowerManagerService = mSystemServiceManager.startService(PowerManagerService.class);
+
+    // Now that the power manager has been started, let the activity manager
+    // initialize power management features.
+    Trace.traceBegin(Trace.TRACE_TAG_SYSTEM_SERVER, "InitPowerManagement");
+    mActivityManagerService.initPowerManagement();
+    Trace.traceEnd(Trace.TRACE_TAG_SYSTEM_SERVER);
+
+    // Manages LEDs and display backlight so we need it to bring up the display.
+    mSystemServiceManager.startService(LightsService.class);
+
+    // Display manager is needed to provide display metrics before package manager
+    // starts up.
+    mDisplayManagerService = mSystemServiceManager.startService(DisplayManagerService.class);
+
+    // We need the default display before we can initialize the package manager.
+    mSystemServiceManager.startBootPhase(SystemService.PHASE_WAIT_FOR_DEFAULT_DISPLAY);
+
+    // Only run "core" apps if we're encrypting the device.
+    String cryptState = SystemProperties.get("vold.decrypt");
+    if (ENCRYPTING_STATE.equals(cryptState)) {
+        Slog.w(TAG, "Detected encryption in progress - only parsing core apps");
+        mOnlyCore = true;
+    } else if (ENCRYPTED_STATE.equals(cryptState)) {
+        Slog.w(TAG, "Device encrypted - only parsing core apps");
+        mOnlyCore = true;
+    }
+
+    // Start the package manager.
+    traceBeginAndSlog("StartPackageManagerService");
+    mPackageManagerService = PackageManagerService.main(mSystemContext, installer,
+            mFactoryTestMode != FactoryTest.FACTORY_TEST_OFF, mOnlyCore);
+    mFirstBoot = mPackageManagerService.isFirstBoot();
+    mPackageManager = mSystemContext.getPackageManager();
+    Trace.traceEnd(Trace.TRACE_TAG_SYSTEM_SERVER);
+
+    // Manages A/B OTA dexopting. This is a bootstrap service as we need it to rename
+    // A/B artifacts after boot, before anything else might touch/need them.
+    // Note: this isn't needed during decryption (we don't have /data anyways).
+    if (!mOnlyCore) {
+        boolean disableOtaDexopt = SystemProperties.getBoolean("config.disable_otadexopt",
+                false);
+        if (!disableOtaDexopt) {
+            traceBeginAndSlog("StartOtaDexOptService");
+            try {
+                OtaDexoptService.main(mSystemContext, mPackageManagerService);
+            } catch (Throwable e) {
+                reportWtf("starting OtaDexOptService", e);
+            } finally {
+                Trace.traceEnd(Trace.TRACE_TAG_SYSTEM_SERVER);
+            }
+        }
+    }
+
+    traceBeginAndSlog("StartUserManagerService");
+    mSystemServiceManager.startService(UserManagerService.LifeCycle.class);
+    Trace.traceEnd(Trace.TRACE_TAG_SYSTEM_SERVER);
+
+    // Initialize attribute cache used to cache resources from packages.
+    AttributeCache.init(mSystemContext);
+
+    // Set up the Application instance for the system process and get started.
+    mActivityManagerService.setSystemProcess();
+
+    // The sensor service needs access to package manager service, app ops
+    // service, and permissions service, therefore we start it after them.
+    startSensorService();
+}
+```
+这个方法就是初始化一些系统相关服务，代码稍微有点长，可以看出这个方法初始化了一系列 ManagerService，标注1处初始化了我们的 mActivityManagerService，其余的还有mPowerManagerService、mDisplayManagerService、mPackageManagerService等等。我们看SystemServiceManager的startService()方法：
+###### frameworks/base/services/core/java/com/android/server/SystemServiceManager.java
+```
+
+```
