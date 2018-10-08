@@ -39,6 +39,9 @@ Welcome to the Java-Android-Learn wiki! 大家好，我是夏胜明。Java-Andro
 [LiveData是如何工作的](https://github.com/Xiasm/Java-Android-Learn/wiki/LiveData%E6%98%AF%E5%A6%82%E4%BD%95%E5%B7%A5%E4%BD%9C%E7%9A%84)
 <br/>
 
+[[AMS源码剖析系列之一] AMS的初始化](https://github.com/Xiasm/Java-Android-Learn/wiki/%5BAMS%E6%BA%90%E7%A0%81%E5%89%96%E6%9E%90%E7%B3%BB%E5%88%97%E4%B9%8B%E4%B8%80%5D-AMS%E7%9A%84%E5%88%9D%E5%A7%8B%E5%8C%96)
+<br/>
+
 #### 常用架构总结
 [AOP实现Android集中式登录架构](https://github.com/Xiasm/LoginArchitecture)
 <br/>
