@@ -42,6 +42,9 @@ Welcome to the Java-Android-Learn wiki! 大家好，我是夏胜明。Java-Andro
 [[AMS源码剖析系列之一] AMS的初始化](https://github.com/Xiasm/Java-Android-Learn/wiki/%5BAMS%E6%BA%90%E7%A0%81%E5%89%96%E6%9E%90%E7%B3%BB%E5%88%97%E4%B9%8B%E4%B8%80%5D-AMS%E7%9A%84%E5%88%9D%E5%A7%8B%E5%8C%96)
 <br/>
 
+[[AMS源码剖析系列之二] AMS相关类关系分析](https://github.com/Xiasm/Java-Android-Learn/wiki/%5BAMS%E6%BA%90%E7%A0%81%E5%89%96%E6%9E%90%E7%B3%BB%E5%88%97%E4%B9%8B%E4%BA%8C%5D-AMS%E7%9B%B8%E5%85%B3%E7%B1%BB%E5%85%B3%E7%B3%BB%E5%88%86%E6%9E%90)
+<br/>
+
 #### 常用架构总结
 [AOP实现Android集中式登录架构](https://github.com/Xiasm/LoginArchitecture)
 <br/>
