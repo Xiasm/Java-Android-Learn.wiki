@@ -1,9 +1,5 @@
 Welcome to the Java-Android-Learn wiki! 大家好，我是夏胜明。Java-Android-Learn 库记录着我从大学code到毕业做开发以来遇到的知识总结、学习心得和重大Bug fix等等，以前这些东西全是记录在印象笔记，后来在开发的过程中学习了不少优秀的开源作品，也沉淀了不少知识，渐渐萌生了分享的想法，于是就诞生了这个库。<br/>
 
-#### 常用数据结构
-[线性表总结](https://github.com/Xiasm/Java-Android-Learn/wiki/%E7%BA%BF%E6%80%A7%E8%A1%A8%E6%80%BB%E7%BB%93)
-<br/>
-
 #### Android技术点总结
 [Android路由自实现](https://github.com/Xiasm/EasyRouter)
 <br/>
@@ -53,7 +49,11 @@ Welcome to the Java-Android-Learn wiki! 大家好，我是夏胜明。Java-Andro
 [手机休眠引发的重大Bug（CPU休眠造成handler延迟消息发送时间不对）](https://github.com/Xiasm/Java-Android-Learn/wiki/%E6%89%8B%E6%9C%BA%E4%BC%91%E7%9C%A0%E5%BC%95%E5%8F%91%E7%9A%84%E9%87%8D%E5%A4%A7Bug%EF%BC%88CPU%E4%BC%91%E7%9C%A0%E9%80%A0%E6%88%90handler%E5%BB%B6%E8%BF%9F%E6%B6%88%E6%81%AF%E5%8F%91%E9%80%81%E6%97%B6%E9%97%B4%E4%B8%8D%E5%AF%B9%EF%BC%89)
 <br/>
 
-#### 常用数据结构code实现
+#### 常用数据结构
+
+[线性表总结](https://github.com/Xiasm/Java-Android-Learn/wiki/%E7%BA%BF%E6%80%A7%E8%A1%A8%E6%80%BB%E7%BB%93)
+<br/>
+
 [顺序表代表ArrayList自实现](https://github.com/Xiasm/Java-Android-Learn/blob/master/collection/src/main/java/com/xsm/androidexperience/collection/ArrayList.java)
 <br/>
 
