@@ -7,7 +7,7 @@ Welcome to the Java-Android-Learn wiki! 大家好，我是夏胜明。Java-Andro
 [Android路由知识点总结(apt、javapoet等)](https://juejin.im/post/5b5eb9dbf265da0f486127a5)
 <br/>
 
-[tinker热修复原理分析](https://juejin.im/post/5b640deef265da0f86544bb1)
+[tinker热修复原理分析](https://github.com/Xiasm/Java-Android-Learn/wiki/tinker%E7%83%AD%E4%BF%AE%E5%A4%8D%E5%8E%9F%E7%90%86%E5%88%86%E6%9E%90)
 <br/>
 
 [FileProvider使用及相关第三方冲突的完美解决](https://www.jianshu.com/p/88a3f8608d6f)
