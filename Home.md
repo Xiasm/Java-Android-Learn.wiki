@@ -58,6 +58,9 @@ Welcome to the Java-Android-Learn wiki! 大家好，我是夏胜明。Java-Andro
 [[设计模式~简单工厂]](https://github.com/Xiasm/Java-Android-Learn/wiki/%5B%E8%AE%BE%E8%AE%A1%E6%A8%A1%E5%BC%8F~%E7%AE%80%E5%8D%95%E5%B7%A5%E5%8E%82%5D)
 <br/>
 
+[[设计模式~工厂方法]](https://github.com/Xiasm/Java-Android-Learn/wiki/%5B设计模式~工厂方法%5D)
+<br/>
+
 #### Bug专栏
 [手机休眠引发的重大Bug（CPU休眠造成handler延迟消息发送时间不对）](https://github.com/Xiasm/Java-Android-Learn/wiki/%E6%89%8B%E6%9C%BA%E4%BC%91%E7%9C%A0%E5%BC%95%E5%8F%91%E7%9A%84%E9%87%8D%E5%A4%A7Bug%EF%BC%88CPU%E4%BC%91%E7%9C%A0%E9%80%A0%E6%88%90handler%E5%BB%B6%E8%BF%9F%E6%B6%88%E6%81%AF%E5%8F%91%E9%80%81%E6%97%B6%E9%97%B4%E4%B8%8D%E5%AF%B9%EF%BC%89)
 <br/>
