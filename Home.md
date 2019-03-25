@@ -1,6 +1,9 @@
 Welcome to the Java-Android-Learn wiki! 大家好，我是夏胜明。Java-Android-Learn 库记录着我从大学code到毕业做开发以来遇到的知识总结、学习心得和重大Bug fix等等，以前这些东西全是记录在印象笔记，后来在开发的过程中学习了不少优秀的开源作品，也沉淀了不少知识，渐渐萌生了分享的想法，于是就诞生了这个库。<br/>
 
 #### Android技术点总结
+[Android Q 新特性解读](https://github.com/Xiasm/Java-Android-Learn/wiki/Android-Q-%E9%A2%84%E8%A7%88%E7%89%88%E6%96%B0%E7%89%B9%E6%80%A7%E8%A7%A3%E8%AF%BB)
+<br/>
+
 [Android路由自实现](https://github.com/Xiasm/EasyRouter)
 <br/>
 
