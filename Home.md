@@ -1,6 +1,10 @@
 Welcome to the Java-Android-Learn wiki! 大家好，我是夏胜明。Java-Android-Learn 库记录着我从大学code到毕业做开发以来遇到的知识总结、学习心得和重大Bug fix等等，以前这些东西全是记录在印象笔记，后来在开发的过程中学习了不少优秀的开源作品，也沉淀了不少知识，渐渐萌生了分享的想法，于是就诞生了这个库。<br/>
 
 #### Android技术点总结
+
+[无限循环RecyclerView的完美实现方案](https://github.com/Xiasm/Java-Android-Learn/wiki/%E6%97%A0%E9%99%90%E5%BE%AA%E7%8E%AFRecyclerView%E7%9A%84%E5%AE%8C%E7%BE%8E%E5%AE%9E%E7%8E%B0%E6%96%B9%E6%A1%88)
+<br/>
+
 [Android Q 新特性解读](https://github.com/Xiasm/Java-Android-Learn/wiki/Android-Q-%E9%A2%84%E8%A7%88%E7%89%88%E6%96%B0%E7%89%B9%E6%80%A7%E8%A7%A3%E8%AF%BB)
 <br/>
 
@@ -29,9 +33,6 @@ Welcome to the Java-Android-Learn wiki! 大家好，我是夏胜明。Java-Andro
 <br/>
 
 [retrofit源码阅读记录](https://github.com/Xiasm/Java-Android-Learn/wiki/retrofit%E6%BA%90%E7%A0%81%E9%98%85%E8%AF%BB%E8%AE%B0%E5%BD%95)
-<br/>
-
-[无限循环RecyclerView的完美实现方案](https://github.com/Xiasm/Java-Android-Learn/wiki/%E6%97%A0%E9%99%90%E5%BE%AA%E7%8E%AFRecyclerView%E7%9A%84%E5%AE%8C%E7%BE%8E%E5%AE%9E%E7%8E%B0%E6%96%B9%E6%A1%88)
 <br/>
 
 #### 源码解析
