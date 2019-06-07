@@ -31,6 +31,9 @@ Welcome to the Java-Android-Learn wiki! 大家好，我是夏胜明。Java-Andro
 [retrofit源码阅读记录](https://github.com/Xiasm/Java-Android-Learn/wiki/retrofit%E6%BA%90%E7%A0%81%E9%98%85%E8%AF%BB%E8%AE%B0%E5%BD%95)
 <br/>
 
+[无限循环RecyclerView的完美实现方案](https://github.com/Xiasm/Java-Android-Learn/wiki/%E6%97%A0%E9%99%90%E5%BE%AA%E7%8E%AFRecyclerView%E7%9A%84%E5%AE%8C%E7%BE%8E%E5%AE%9E%E7%8E%B0%E6%96%B9%E6%A1%88)
+<br/>
+
 #### 源码解析
 [Android消息机制详解，只此一篇，以后不会忘了](https://github.com/Xiasm/Java-Android-Learn/wiki/Handler%E6%B6%88%E6%81%AF%E6%9C%BA%E5%88%B6%E8%AF%A6%E8%A7%A3%EF%BC%8C%E5%8F%AA%E6%AD%A4%E4%B8%80%E7%AF%87%EF%BC%8C%E4%BB%A5%E5%90%8E%E4%B8%8D%E4%BC%9A%E5%BF%98%E4%BA%86)
 <br/>
